@@ -1,19 +1,22 @@
 # Maintainer: Lydéric Landry <lyderic@lyderic.com>
 pkgname=caddy-lyderic
-pkgver=2.11.2
+pkgver=2.11.9
 pkgrel=1
 pkgdesc="Fast and extensible web server with automatic HTTPS with Cloudflare DNS plugin"
 arch=('x86_64')
-url="https://caddyserver.com/"
+#url="https://caddyserver.com/"
+url="https://caddyserver.com/api/download?os=linux&arch=amd64&p=github.com/caddy-dns/cloudflare"
 license=('Apache-2.0')
 provides=('caddy')
 conflicts=('caddy')
-source=("caddy-cloudflare-linux-amd64-${pkgver}" "caddy.service")
-sha256sums=('57cc042038ff0f17aa8590970005a9bc0c75a1afb39787dcef34835221c9c163'
+#source=("caddy-cloudflare-linux-amd64-${pkgver}" "caddy.service")
+source=("caddy::$url" "caddy.service")
+sha256sums=('8b2c3f93d85e19ea1b1007d32ccea61cf4cbf9b405a81d1dad7d669ca5d67ac9'
             '5c36c8f734f482770207b969d6e43ae3fd862d8d86c339f8fa317b12faaddf53')
 
 package() {
-	install -Dm755 "${srcdir}/caddy-cloudflare-linux-amd64-${pkgver}" "${pkgdir}/usr/bin/caddy"
+	#install -Dm755 "${srcdir}/caddy-cloudflare-linux-amd64-${pkgver}" "${pkgdir}/usr/bin/caddy"
+	install -Dm755 "${srcdir}/caddy" "${pkgdir}/usr/bin/caddy"
 	if ! id -u unix &>/dev/null || [ "$(id -u unix)" -ne 1000 ]; then
 		echo "Error: User 'unix' with UID 1000 does not exist."
 		return 1  # Exit with a non-zero status to indicate failure
